@@ -18,7 +18,8 @@ default:
 
 install: $(DESTDIR)/etc/apt/keyrings/allstarlink.gpg \
 	$(DESTDIR)/etc/apt/sources.list.d/allstarlink.list \
-	$(DESTDIR)/usr/bin/asl-repo-switch
+	$(DESTDIR)/usr/bin/asl-repo-switch \
+	$(DESTDIR)/usr/share/man/man1/asl-repo-switch.1
 
 $(DESTDIR)/etc/apt/keyrings/%: %
 	install -D -m 0644 $< $@
@@ -30,6 +31,10 @@ $(DESTDIR)/etc/apt/sources.list.d/%: %
 $(DESTDIR)/usr/bin/%:	%
 	install -D -m 0755 $< $@
 	perl -pi -e "s/\@\@RELEASE\@\@/$(RELEASE)/g" $@
+
+$(DESTDIR)/usr/share/man/man1/%: %.md
+	mkdir -p $(DESTDIR)/usr/share/man/man1
+	pandoc $< -s -t man > $@
 
 deb:	debclean debprep
 	debchange --distribution stable --package $(PKGNAME) \

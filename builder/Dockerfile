@@ -18,8 +18,8 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get -y install \
     gh ca-certificates wget lsb-release --no-install-recommends
 
 # Install build dependencies
-#RUN DEBIAN_FRONTEND=noninteractive apt-get -y install \
-#	pandoc --no-install-recommends
+RUN DEBIAN_FRONTEND=noninteractive apt-get -y install \
+	pandoc --no-install-recommends
 
 # Import entrypoint script
 COPY ./entrypoint.sh /entrypoint.sh

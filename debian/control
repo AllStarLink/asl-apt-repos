@@ -2,7 +2,7 @@ Source: asl-apt-repos
 Section: Utilties
 Priority: optional
 Maintainer: AllStarLink Inc.
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), pandoc
 Standards-Version: 4.5.1
 Homepage: https://apt.allstarlink.org/repos/
 Rules-Requires-Root: binary-targets
